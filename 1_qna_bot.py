@@ -13,9 +13,18 @@ for message in st.session_state.messages:
     content = message["content"]
     st.chat_message(role).markdown(content)
 query = st.chat_input("Ask anything ?")
+
 if query:
-    st.session_state.messages.append({"role":"user","content":query})
-    st.chat_message("user").markdown(query)
-    res = llm.invoke(query)
-    st.chat_message("ai").markdown(res.content)
-    st.session_state.messages.append({"role":"ai","content":res.content})
+    try:
+        
+        st.session_state.messages.append({"role":"user","content":query})
+        st.chat_message("user").markdown(query)
+        res = llm.invoke(query)
+        st.chat_message("ai").markdown(res.content)
+        st.session_state.messages.append({"role":"ai","content":res.content})
+    except Exception as e:
+        error_msg = str(e).lower()
+        if "429" in error_msg or "rate limit" in error_msg:
+            st.warning("We are currently experiencing high traffic please try again later.")
+        else:
+            st.warning("AI service is temporarily unavailable and to try again later")
