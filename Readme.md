@@ -2,6 +2,8 @@
 
 A conversational AI Q&A web application built with **Streamlit**, **LangChain**, and **OpenRouter**, powered by the `nvidia/nemotron-3-ultra-550b-a55b:free` model.
 
+**Live Demo:** [https://qnabot-madhavr432.streamlit.app/](https://qnabot-madhavr432.streamlit.app/)
+
 ## Features
 - Interactive chat interface built with Streamlit (`st.chat_message` and `st.chat_input`)
 - Session-based conversation history
@@ -35,7 +37,9 @@ Copy .streamlit/secrets.toml.example to .streamlit/secrets.toml and add your Ope
 
 Ini, TOML
 OPENROUTER_API_KEY = "sk-or-v1-your-actual-api-key-here"
+
 Run the app:
 
 Bash
+
 streamlit run 1_qna_bot.py
